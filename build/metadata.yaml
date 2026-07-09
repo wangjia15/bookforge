@@ -1,0 +1,13 @@
+---
+title: 书名占位符
+subtitle: 副标题
+author: Leo
+language: zh-CN
+date: 2026
+rights: © 2026 Leo. All rights reserved.
+publisher: 自出版
+cover-image: assets/cover.png
+identifier:
+  - scheme: ISBN
+    text: 000-0-00-000000-0
+---

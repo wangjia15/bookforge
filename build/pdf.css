@@ -1,0 +1,119 @@
+/* ============================================================
+ *  PDF 排版（用 weasyprint / wkhtmltopdf 走 HTML 时）
+ *  印刷级中文排版：B5 开本、Noto Serif CJK、标点悬挂、首行缩进
+ *  注意：页眉/字体由 BookForge 插件生成 font.css + header.css 覆盖。
+ *  本文件是默认起点，手动调后插件不会覆盖你。
+ * ============================================================ */
+
+/* 插件生成的动态部分（页眉 + 字体），若不存在则 weasyprint 静默忽略 */
+@import url("font.css");
+@import url("header.css");
+
+@page {
+  size: iso-b5;        /* B5：接近国内单行本；KDP 可换 us-trade (6x9in) */
+  margin: 2.2cm 1.8cm 2cm 2.2cm;  /* top right bottom left */
+  @top-left {
+    font-family: "Noto Serif CJK SC", serif;
+    font-size: 8.5pt;
+    color: #555;
+    border-bottom: 0.3pt solid #b8b8b8;
+    padding-bottom: 4pt;
+  }
+  @top-right {
+    content: string(chapter-title);
+    font-family: "Noto Serif CJK SC", serif;
+    font-size: 8.5pt;
+    color: #555;
+    border-bottom: 0.3pt solid #b8b8b8;
+    padding-bottom: 4pt;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: "Noto Serif CJK SC", serif;
+    font-size: 9pt;
+  }
+}
+
+@page :first {
+  @top-left { content: ""; border-bottom: none; }
+  @top-right { content: ""; border-bottom: none; }
+}
+
+html {
+  font-family: "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  font-size: 10.5pt;
+  line-height: 1.7;
+}
+
+body {
+  text-align: justify;
+  hanging-punctuation: allow-end;
+  /* 标点允许出界——这是中文排版避免「标点撑爆对齐」的关键 */
+}
+
+p {
+  text-indent: 2em;          /* 中文首行缩进 2 字符 */
+  margin: 0;
+  orphans: 2;
+  widows: 2;
+}
+
+h1, h2, h3 {
+  font-family: "Noto Serif CJK SC", serif;
+  page-break-after: avoid;
+  margin: 1.5em 0 0.8em;
+}
+
+h1 {
+  font-size: 22pt;
+  font-weight: bold;
+  page-break-before: always;
+  text-indent: 0;
+  string-set: chapter-title content();
+}
+h1:first-of-type, h1:first-child { page-break-before: avoid; }
+
+h2 { font-size: 14pt; font-weight: bold; text-indent: 0; }
+h3 { font-size: 11.5pt; font-weight: bold; text-indent: 0; }
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1em auto;
+}
+
+figure { text-align: center; margin: 1em 0; }
+figcaption {
+  font-size: 9pt;
+  color: #555;
+  text-indent: 0;
+  margin-top: 0.3em;
+}
+
+blockquote {
+  border-left: 2pt solid #999;
+  padding-left: 1em;
+  margin: 1em 0;
+  color: #444;
+  font-style: italic;
+  text-indent: 0;
+}
+
+pre, code {
+  font-family: "DejaVu Sans Mono", "JetBrains Mono", monospace;
+}
+pre {
+  background: #f5f5f5;
+  padding: 0.8em;
+  border-radius: 3pt;
+  font-size: 9pt;
+  text-indent: 0;
+  white-space: pre-wrap;
+}
+code {
+  font-size: 0.92em;
+  background: #f0f0f0;
+  padding: 0.05em 0.3em;
+  border-radius: 2pt;
+}

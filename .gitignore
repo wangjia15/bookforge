@@ -1,0 +1,44 @@
+# =============================================================
+# BookForge .gitignore
+# 子目录 .gitignore（如 .obsidian/plugins/bookforge/.gitignore）
+# 只管自己内部的细节；这里管仓库全局的产物与本地状态。
+# =============================================================
+
+# ---- 构建产物（README 把它们定义为 git 忽略）----
+dist/
+*.epub
+*.pdf
+*.m4b
+*.mp3
+*.wav
+
+# ---- Obsidian 用户态（每台机器不同，不该进版本库）----
+.obsidian/workspace.json
+.obsidian/cache/
+
+# ---- 通用 OS / 编辑器残留----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# ---- 临时构建/调试产物----
+*.log
+tmp/
+.tmp/
+*.bak
+
+# ---- Node（插件子目录自带更细的 .gitignore）----
+node_modules/
+
+# ---- Python（epub-validate / edge-tts 虚拟环境）----
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# ---- Pandoc / Typst 中间产物----
+*.typ~

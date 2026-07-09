@@ -1,0 +1,10 @@
+{
+  "id": "bookforge",
+  "name": "BookForge",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "在 Obsidian 内一键把 Markdown 书稿编译成 EPUB / PDF / 有声书。逻辑收敛于 Makefile，命令行 / CI / 插件同源。",
+  "author": "Leo",
+  "authorUrl": "",
+  "isDesktopOnly": true
+}

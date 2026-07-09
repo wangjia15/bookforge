@@ -1,0 +1,54 @@
+/* BookForge 设置面板 / 状态行样式 */
+
+.bookforge-panel {
+  padding: 1em 0;
+}
+.bookforge-panel h3 {
+  margin-top: 0;
+}
+.bookforge-target-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.bookforge-target-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-secondary);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+.bookforge-target-btn:hover {
+  border-color: var(--interactive-accent);
+  background: var(--background-secondary-alt);
+}
+.bookforge-target-btn .name {
+  font-weight: 600;
+  color: var(--text-normal);
+}
+.bookforge-target-btn .desc {
+  font-size: 0.82em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.bookforge-status-line {
+  font-family: var(--font-monospace);
+  font-size: 0.85em;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.bookforge-status-line.ok    { border-left: 3px solid var(--color-green); }
+.bookforge-status-line.fail  { border-left: 3px solid var(--color-red); }
+.bookforge-status-line.run   { border-left: 3px solid var(--color-blue); }

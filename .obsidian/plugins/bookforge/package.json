@@ -1,0 +1,30 @@
+{
+  "name": "bookforge",
+  "version": "0.1.0",
+  "description": "Obsidian 插件：把 Markdown 书稿编译成 EPUB / PDF / 有声书",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production"
+  },
+  "keywords": [
+    "obsidian",
+    "plugin",
+    "epub",
+    "pdf",
+    "audiobook",
+    "pandoc",
+    "typst"
+  ],
+  "author": "Leo",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "builtin-modules": "^3.3.0",
+    "esbuild": "^0.20.0",
+    "obsidian": "^1.5.7",
+    "tslib": "^2.6.2",
+    "typescript": "^5.4.0",
+    "playwright": "^1.60.0"
+  }
+}
