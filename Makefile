@@ -167,7 +167,7 @@ $(EPUB): $(FLAT) $(BUILD)/metadata.yaml $(EPUB_CSS) $(BUILD)/header.css $(BUILD)
 		-o $@
 	@# 固定 zip 内文件 mtime 保障可复现（zip -X 去额外字段）
 	@if command -v zip >/dev/null 2>&1; then \
-		MTIME=$$(date -u -d @$(SOURCE_DATE_EPOCH) '+%Y-%m-%d %H:%M:%S'); \
+		MTIME=$$(python3 -c 'import datetime; print(datetime.datetime.fromtimestamp($(SOURCE_DATE_EPOCH), datetime.UTC).strftime("%Y-%m-%d %H:%M:%S"))'); \
 		mkdir -p $(DIST)/.epubtmp && cd $(DIST)/.epubtmp && rm -rf * && \
 			unzip -q ../$(notdir $@) && \
 			find . -exec touch -d "$$MTIME" {} + && \
